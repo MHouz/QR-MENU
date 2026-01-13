@@ -1,0 +1,309 @@
+:root {
+  --color-gold: #FFD700;
+  --color-red: #D32F2F;
+  --color-black: #000000;
+  --color-dark-gray: #121212;
+  --color-light-gray: #f5f5f5;
+  --color-white: #ffffff;
+  --color-text-main: #333333;
+  --color-text-light: #888888;
+
+  --font-primary: 'Outfit', sans-serif;
+  --font-secondary: 'Playfair Display', serif;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  --border-radius: 12px;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--color-light-gray);
+  color: var(--color-text-main);
+  line-height: 1.5;
+  padding-bottom: 80px;
+  /* Space for footer/QR */
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+  font-family: var(--font-secondary);
+  color: var(--color-black);
+}
+
+.text-gold {
+  color: var(--color-gold);
+}
+
+.text-red {
+  color: var(--color-red);
+}
+
+/* Header */
+.app-header {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url('https://loremflickr.com/800/600/asian,restaurant,interior');
+  background-size: cover;
+  background-position: center;
+  color: var(--color-white);
+  padding: 60px var(--spacing-md) 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border-bottom: 4px solid var(--color-gold);
+}
+
+.logo-text {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  letter-spacing: 2px;
+  color: var(--color-white);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  font-family: var(--font-secondary);
+}
+
+.sub-logo-text {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--color-gold);
+  margin-bottom: var(--spacing-lg);
+  font-weight: 500;
+}
+
+/* Language Switcher */
+.lang-switcher {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.lang-btn {
+  background: transparent;
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.lang-btn.active,
+.lang-btn:hover {
+  background: var(--color-gold);
+  color: var(--color-black);
+}
+
+/* Container */
+.container {
+  max-width: 600px;
+  /* Mobile first constrained width */
+  margin: 0 auto;
+  padding: var(--spacing-md);
+}
+
+/* Categories */
+.category-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-md);
+  position: relative;
+}
+
+.category-title {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  color: var(--color-red);
+  font-weight: 700;
+  padding: 0 var(--spacing-md);
+  background: var(--color-light-gray);
+  z-index: 1;
+}
+
+.category-header::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-gold);
+  z-index: 0;
+}
+
+/* Menu Items */
+.menu-grid {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.menu-card {
+  background: var(--color-white);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-sm);
+  display: flex;
+  gap: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s;
+  border-left: 3px solid transparent;
+}
+
+.menu-card:hover {
+  transform: translateY(-2px);
+  border-left-color: var(--color-gold);
+}
+
+.dish-image {
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  background-color: #eee;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.dish-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.dish-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-xs);
+}
+
+.dish-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--color-black);
+}
+
+.dish-price {
+  font-weight: 700;
+  color: var(--color-red);
+  white-space: nowrap;
+  margin-left: var(--spacing-xs);
+}
+
+.dish-desc {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  line-height: 1.4;
+}
+
+/* Footer & QR Placeholders */
+.footer-info {
+  text-align: center;
+  padding: var(--spacing-xl) var(--spacing-md);
+  background: var(--color-dark-gray);
+  color: var(--color-white);
+  margin-top: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  align-items: center;
+}
+
+.footer-socials {
+  display: flex;
+  gap: var(--spacing-lg);
+  justify-content: center;
+}
+
+.social-link {
+  color: var(--color-white);
+  transition: color 0.3s;
+}
+
+.social-link:hover {
+  color: var(--color-gold);
+}
+
+.footer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: 100%;
+  max-width: 300px;
+}
+
+.btn-review,
+.btn-share {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: 12px 24px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.2s, background 0.3s;
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-primary);
+  font-size: 1rem;
+}
+
+.btn-review {
+  background-color: var(--color-white);
+  color: var(--color-black);
+}
+
+.btn-review:hover {
+  background-color: #f0f0f0;
+}
+
+.btn-share {
+  background-color: var(--color-gold);
+  color: var(--color-black);
+}
+
+.btn-share:hover {
+  background-color: #eec900;
+  transform: translateY(-2px);
+}
+
+/* Icon sizing */
+.icon-svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .container {
+    max-width: 900px;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
